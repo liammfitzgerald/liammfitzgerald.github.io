@@ -48,7 +48,12 @@ p{margin:0 0 14px;max-width:68ch}
 .stop{position:absolute;top:-12px;transform:translateX(-50%)}
 .stop i{display:block;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);margin:0 auto}
 .stop.now i{border-color:var(--acc);background:var(--acc)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.step{position:relative;padding-top:40px}
+.step::after{content:"";position:absolute;left:0;right:-18px;top:10px;height:4px;background:var(--acc)}
+.step.now::after{right:0}
+.step::before{content:"";position:absolute;left:0;top:0;z-index:1;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.step.now::before{background:var(--acc);border-color:var(--acc)}
 .step small{display:block;color:var(--acc);font-weight:600;font-size:14px}
 .step p{color:var(--mute);font-size:15px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -102,7 +107,6 @@ footer{color:#a3a8ae;font-size:14px;margin-top:40px}
 
 <section class="band" id="path"><div class="wrap">
 <h2>From closing deals to booking enterprise meetings</h2>
-<div class="scale"><div class="track"></div><div class="fill" style="width:100%"></div><div class="ticks" id="ticks"></div></div>
 <div class="steps" id="steps"></div>
 </div></section>
 
@@ -138,21 +142,20 @@ footer{color:#a3a8ae;font-size:14px;margin-top:40px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const figs=[
-['$350K+','new revenue in 60 days from commercial partnerships'],
-['28%','revenue growth in 2025 leading business development'],
-['852%','net profit growth across 3 locations'],
-['42%','lift in ancillary sales from upselling campaigns'],
-['66%','lower turnover leading a team of 88'],
-['99%','customer referral rating as a sales consultant']];
+['$600K+','pipeline generated in enterprise SaaS'],
+['100%','quota attainment in FY2026'],
+['#1','of 18 SDRs on my team in quota attainment'],
+['6 months','to Senior SDR, then an Account Executive offer for H2 2027, the fastest in company history'],
+['28%','year-over-year revenue growth in 2025 leading business development for a small business'],
+['Largest','commercial deal in company history, closed at Two Men and a Truck']];
 document.getElementById('figs').innerHTML=figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
 
 const steps=[
 ['Feb 2022','Sales Consultant','Two Men and a Truck. Full sales cycle, 80+ leads a day, large B2B contracts and 15% revenue growth.',0],
 ['Jun 2025','Regional Operations Director & Business Development Manager','Two Men and a Truck. Promoted to run business development and operations across 3 locations.',64],
 ['Jul 2026','Enterprise SDR','DataCamp. Outbound to enterprise accounts: research, cold calls, sequences and discovery meetings.',85],
-['Dec 2026','Senior Enterprise SDR','DataCamp. Promoted within 6 months and earned an Account Executive offer.',100]];
-document.getElementById('ticks').innerHTML=steps.map((s,i)=>`<div class="stop${i==3?' now':''}" style="left:${s[3]}%"><i></i></div>`).join('');
-document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><small>${esc(s[0])}</small><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
+['Dec 2026','Senior Enterprise SDR','DataCamp. Promoted within 6 months, with an Account Executive offer for H2 2027.',100]];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step${i==steps.length-1?' now':''}"><small>${esc(s[0])}</small><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
 
 const svc=[
 ['Sales coaching','$35','per hour','1:1 sessions on cold calling, outbound sequences, objection handling and discovery.',[['Topmate','https://topmate.io/liamfitzgerald'],['Fiverr','https://www.fiverr.com/liammfitzgerald']]],
